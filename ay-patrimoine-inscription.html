@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A & Y Patrimoine — Inscription Webinaires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --slate: #4b5a6e;
+      --slate-dark: #3a4658;
+      --blue: #87c3e4;
+      --blue-mid: #5aaad4;
+      --blue-dark: #3d8ab5;
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --border: #dde3ec;
+      --text-main: #2d3748;
+      --text-muted: #718096;
+      --text-light: #a0aec0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: #eef2f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lato', sans-serif;
+      padding: 2rem 1rem;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 620px;
+    }
+
+    /* ── HEADER ── */
+    .ay-header {
+      background: var(--slate);
+      border-radius: 14px 14px 0 0;
+      padding: 2rem 2.5rem 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .ay-header::after {
+      content: '';
+      position: absolute;
+      right: -50px; top: -50px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      border: 36px solid rgba(135,195,228,0.15);
+      pointer-events: none;
+    }
+    .ay-header::before {
+      content: '';
+      position: absolute;
+      right: 30px; top: 30px;
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: rgba(90,170,212,0.2);
+      pointer-events: none;
+    }
+    .ay-logo-title {
+      font-family: 'Raleway', sans-serif;
+      font-size: 30px;
+      font-weight: 300;
+      color: #fff;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      line-height: 1.25;
+      position: relative;
+    }
+    .ay-logo-title strong { font-weight: 700; }
+    .ay-logo-title .amp { color: var(--blue); }
+    .ay-logo-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-top: 8px;
+      font-weight: 300;
+    }
+
+    /* ── BANNER ── */
+    .ay-banner {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 50%, var(--blue-dark) 100%);
+      padding: 1rem 2.5rem;
+      text-align: center;
+    }
+    .ay-banner p {
+      font-size: 12px;
+      color: #fff;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* ── FORM CARD ── */
+    .ay-card {
+      background: var(--white);
+      padding: 2.25rem 2.5rem;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .ay-section-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--slate);
+      border-left: 3px solid var(--blue);
+      padding-left: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .field { margin-bottom: 1rem; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 14px;
+      font-family: 'Lato', sans-serif;
+      color: var(--text-main);
+      background: var(--off-white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      border-color: var(--blue-mid);
+      box-shadow: 0 0 0 3px rgba(135,195,228,0.18);
+      background: #fff;
+    }
+    input::placeholder { color: var(--text-light); }
+
+    .separator {
+      height: 1px;
+      background: var(--border);
+      margin: 2rem 0;
+    }
+
+    /* ── CONTACT CHOICE ── */
+    .contact-choice {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 1.25rem;
+    }
+    .choice-btn {
+      flex: 1;
+      padding: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: var(--off-white);
+      cursor: pointer;
+      text-align: center;
+      font-family: 'Lato', sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 400;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .choice-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .choice-btn:hover { border-color: var(--blue); color: var(--blue-dark); background: #f0f8ff; }
+    .choice-btn.active {
+      border-color: var(--slate);
+      background: var(--slate);
+      color: #fff;
+    }
+
+    .contact-field { display: none; }
+    .contact-field.visible { display: block; }
+
+    /* ── FOOTER ── */
+    .ay-footer {
+      background: var(--slate-dark);
+      border-radius: 0 0 14px 14px;
+      padding: 1.4rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .ay-privacy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ay-privacy svg { width: 14px; height: 14px; stroke: var(--blue); fill: none; stroke-width: 2; flex-shrink: 0; }
+    .ay-submit {
+      padding: 11px 28px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Lato', sans-serif;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .ay-submit:hover { background: var(--blue-mid); }
+
+    /* ── SUCCESS ── */
+    .ay-success {
+      display: none;
+      background: #fff;
+      border-radius: 14px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .success-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--slate);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    .success-icon svg { width: 28px; height: 28px; stroke: #fff; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .ay-success h3 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 0.75rem;
+      letter-spacing: 1px;
+    }
+    .ay-success p {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 360px;
+      margin: 0 auto 1rem;
+      line-height: 1.7;
+    }
+    .ay-success small {
+      font-size: 10px;
+      color: var(--text-light);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 520px) {
+      .ay-header, .ay-card, .ay-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .field-row { grid-template-columns: 1fr; }
+      .ay-logo-title { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <div id="main-form">
+    <!-- HEADER -->
+    <div class="ay-header">
+      <div class="ay-logo-title">
+        A <span class="amp">&</span> Y<br>
+        <strong>Patrimoine</strong>
+      </div>
+      <div class="ay-logo-sub">Conseillers Financiers Indépendants</div>
+    </div>
+
+    <!-- BANNER -->
+    <div class="ay-banner">
+      <p>✦ &nbsp; Inscriptions aux webinaires gratuits &nbsp; ✦</p>
+    </div>
+
+    <!-- FORM BODY -->
+    <div class="ay-card">
+
+      <!-- SECTION 1 -->
+      <div class="ay-section-label">Parlez-nous de vous</div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" placeholder="Marie" autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" placeholder="Dupont" autocomplete="family-name" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="region">Région</label>
+        <input type="text" id="region" placeholder="ex : Alsace, Île-de-France…" />
+      </div>
+
+      <div class="separator"></div>
+
+      <!-- SECTION 2 -->
+      <div class="ay-section-label">Comment souhaitez-vous être contacté ?</div>
+
+      <div class="contact-choice">
+        <button class="choice-btn" onclick="chooseContact('email')" id="btn-email">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          Par e-mail
+        </button>
+        <button class="choice-btn" onclick="chooseContact('phone')" id="btn-phone">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.03z"/></svg>
+          Par téléphone
+        </button>
+      </div>
+
+      <div class="contact-field" id="field-email">
+        <div class="field">
+          <label for="email">Adresse e-mail</label>
+          <input type="email" id="email" placeholder="marie.dupont@email.com" autocomplete="email" />
+        </div>
+      </div>
+      <div class="contact-field" id="field-phone">
+        <div class="field">
+          <label for="phone">Numéro de téléphone</label>
+          <input type="tel" id="phone" placeholder="+33 6 00 00 00 00" autocomplete="tel" />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="ay-footer">
+      <span class="ay-privacy">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Données confidentielles — jamais revendues
+      </span>
+      <button class="ay-submit" onclick="submitForm()">Envoyer →</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="ay-success" id="success-screen">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>Demande reçue !</h3>
+    <p id="success-msg">Nous vous recontacterons très prochainement.</p>
+    <small>A &amp; Y Patrimoine &nbsp;·&nbsp; Conseillers Financiers Indépendants</small>
+  </div>
+
+</div>
+
+<script>
+  let contactMode = null;
+
+  function chooseContact(mode) {
+    contactMode = mode;
+    document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.contact-field').forEach(f => f.classList.remove('visible'));
+    document.getElementById('btn-' + mode).classList.add('active');
+    document.getElementById('field-' + mode).classList.add('visible');
+  }
+
+  function submitForm() {
+    const prenom = document.getElementById('prenom').value.trim();
+    const nom    = document.getElementById('nom').value.trim();
+    const region = document.getElementById('region').value.trim();
+
+    if (!prenom || !nom)  { alert('Merci de renseigner votre prénom et nom.'); return; }
+    if (!region)          { alert('Merci de renseigner votre région.'); return; }
+    if (!contactMode)     { alert('Merci de choisir un mode de contact.'); return; }
+
+    let contact = '';
+    if (contactMode === 'email') {
+      const em = document.getElementById('email').value.trim();
+      if (!em) { alert('Merci de renseigner votre adresse e-mail.'); return; }
+      contact = 'par e-mail à ' + em;
+    } else {
+      const ph = document.getElementById('phone').value.trim();
+      if (!ph) { alert('Merci de renseigner votre numéro de téléphone.'); return; }
+      contact = 'par téléphone au ' + ph;
+    }
+
+    document.getElementById('main-form').style.display = 'none';
+    const s = document.getElementById('success-screen');
+    s.style.display = 'block';
+    document.getElementById('success-msg').textContent =
+      'Merci ' + prenom + ' ! L\'équipe A & Y Patrimoine vous contactera ' + contact + ' très prochainement.';
+  }
+</script>
+
+</body>
+</html>
